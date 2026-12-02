@@ -1,0 +1,57 @@
+name: Build and Release (Español Neutro)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Tag del release (ej. v5.6.4-es-neutro)'
+        required: false
+        default: 'v5.6.4-es-neutro'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages
+        run: msbuild XUnity.AutoTranslator.sln /t:Restore /p:Configuration=Release /p:Platform="Any CPU"
+
+      - name: Build solution (Release)
+        run: msbuild XUnity.AutoTranslator.sln /t:Build /p:Configuration=Release /p:Platform="Any CPU" /m:1
+
+      - name: Download TMP_Font_AssetBundles_2026-12-01.7z
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/TMP_Font_AssetBundles_2026-12-01.7z" -OutFile "dist/TMP_Font_AssetBundles_2026-12-01.7z"
+
+      - name: List generated release artifacts
+        shell: pwsh
+        run: Get-ChildItem dist/*.zip, dist/*.7z | Select-Object Name, Length
+
+      - name: Create GitHub Release and upload assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag_name }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag_name }}
+          body: |
+            Compilación de XUnity.AutoTranslator con soporte completo e interfaz en español neutro (`es-419`).
+          files: |
+            dist/*.zip
+            dist/TMP_Font_AssetBundles_2026-12-01.7z
