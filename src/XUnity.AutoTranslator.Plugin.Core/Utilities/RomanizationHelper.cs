@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -36,79 +36,113 @@ namespace XUnity.AutoTranslator.Plugin.Core.Utilities
          {
             text = ReplaceWideCharacters( text );
          }
+         if( ( postProcessing & TextPostProcessing.NeutralSpanish ) != 0 )
+         {
+            text = NeutralSpanishHelper.Normalize( text );
+         }
          return text;
       }
 
       public static string ReplaceWideCharacters( string input )
       {
-         var builder = new StringBuilder( input );
+         if( string.IsNullOrEmpty( input ) )
+         {
+            return input;
+         }
+
+         StringBuilder builder = null;
          var len = input.Length;
-         bool wasChanged = false;
 
          for( int i = 0; i < len; i++ )
          {
-            var c = builder[ i ];
+            var c = input[ i ];
             if( c >= 0xFF00 && c <= 0xFF5E )
             {
-               wasChanged = true;
+               if( builder == null )
+               {
+                  builder = new StringBuilder( input );
+               }
                builder[ i ] = (char)( c - 0xFEE0 );
             }
-
-            if( c == 0x3000 )
+            else if( c == 0x3000 )
             {
-               wasChanged = true;
+               if( builder == null )
+               {
+                  builder = new StringBuilder( input );
+               }
                builder[ i ] = (char)0x20;
             }
          }
 
-         return wasChanged ? builder.ToString() : input;
+         return builder != null ? builder.ToString() : input;
       }
 
       public static string ConvertMacronToCircumflex( string romanizedJapaneseText )
       {
-         var builder = new StringBuilder( romanizedJapaneseText.Length );
-         for( int i = 0; i < romanizedJapaneseText.Length; i++ )
+         if( string.IsNullOrEmpty( romanizedJapaneseText ) )
+         {
+            return romanizedJapaneseText;
+         }
+
+         StringBuilder builder = null;
+         int len = romanizedJapaneseText.Length;
+         for( int i = 0; i < len; i++ )
          {
             var c = romanizedJapaneseText[ i ];
+            char replacement;
 
             switch( c )
             {
                case 'Ā':
-                  builder.Append( 'Â' );
+                  replacement = 'Â';
                   break;
                case 'ā':
-                  builder.Append( 'â' );
+                  replacement = 'â';
                   break;
                case 'Ī':
-                  builder.Append( 'Î' );
+                  replacement = 'Î';
                   break;
                case 'ī':
-                  builder.Append( 'î' );
+                  replacement = 'î';
                   break;
                case 'Ū':
-                  builder.Append( 'Û' );
+                  replacement = 'Û';
                   break;
                case 'ū':
-                  builder.Append( 'û' );
+                  replacement = 'û';
                   break;
                case 'Ē':
-                  builder.Append( 'Ê' );
+                  replacement = 'Ê';
                   break;
                case 'ē':
-                  builder.Append( 'ê' );
+                  replacement = 'ê';
                   break;
                case 'Ō':
-                  builder.Append( 'Ô' );
+                  replacement = 'Ô';
                   break;
                case 'ō':
-                  builder.Append( 'ô' );
+                  replacement = 'ô';
                   break;
                default:
-                  builder.Append( c );
-                  break;
+                  if( builder != null )
+                  {
+                     builder.Append( c );
+                  }
+                  continue;
             }
+
+            if( builder == null )
+            {
+               builder = new StringBuilder( len );
+               if( i > 0 )
+               {
+                  builder.Append( romanizedJapaneseText, 0, i );
+               }
+            }
+            builder.Append( replacement );
          }
-         return builder.ToString();
+
+         return builder != null ? builder.ToString() : romanizedJapaneseText;
       }
 
       public static string RemoveNApostrophe( string romanizedJapaneseText )

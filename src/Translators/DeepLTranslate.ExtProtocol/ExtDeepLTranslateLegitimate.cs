@@ -114,7 +114,7 @@ namespace DeepLTranslate.ExtProtocol
          _client.DefaultRequestHeaders.Accept.Add( new MediaTypeWithQualityHeaderValue( "*/*" ) );
       }
 
-      private static string FixLanguage( string lang )
+      private static string FixLanguage( string lang, bool isSource )
       {
          switch( lang )
          {
@@ -122,6 +122,16 @@ namespace DeepLTranslate.ExtProtocol
             case "zh-CN":
                return "zh-hans";
             default:
+               if( string.Equals( lang, "spa", StringComparison.OrdinalIgnoreCase )
+                  || string.Equals( lang, "es", StringComparison.OrdinalIgnoreCase )
+                  || lang.StartsWith( "es-", StringComparison.OrdinalIgnoreCase ) )
+               {
+                  if( isSource || string.Equals( lang, "es-ES", StringComparison.OrdinalIgnoreCase ) || string.Equals( lang, "es", StringComparison.OrdinalIgnoreCase ) )
+                  {
+                     return "es";
+                  }
+                  return "es-419";
+               }
                return lang;
          }
       }
@@ -156,8 +166,12 @@ namespace DeepLTranslate.ExtProtocol
             _languagesSemaphore.Release();
          }
 
-         var sourceLanguage = FixLanguage( context.SourceLanguage );
-         var targetLanguage = FixLanguage( context.DestinationLanguage );
+         var sourceLanguage = FixLanguage( context.SourceLanguage, true );
+         var targetLanguage = FixLanguage( context.DestinationLanguage, false );
+         if( string.Equals( targetLanguage, "es-419", StringComparison.OrdinalIgnoreCase ) && !_targetLanguages.Contains( targetLanguage ) && _targetLanguages.Contains( "es" ) )
+         {
+            targetLanguage = "es";
+         }
          if( !string.Equals( sourceLanguage, "auto", StringComparison.OrdinalIgnoreCase ) && !_sourceLanguages.Contains( sourceLanguage ) )
             throw new Exception( $"DeepL does not support '{context.SourceLanguage}' as a source language." );
          if( !_targetLanguages.Contains( targetLanguage ) )
@@ -170,11 +184,17 @@ namespace DeepLTranslate.ExtProtocol
 
          List<UntranslatedTextInfo> untranslatedTextInfos = new List<UntranslatedTextInfo>();
 
+         var targetLanguage = FixLanguage( context.DestinationLanguage, false );
+         if( string.Equals( targetLanguage, "es-419", StringComparison.OrdinalIgnoreCase ) && _targetLanguages != null && !_targetLanguages.Contains( targetLanguage ) && _targetLanguages.Contains( "es" ) )
+         {
+            targetLanguage = "es";
+         }
+
          var parameters = new List<KeyValuePair<string, string>>();
          if( !string.Equals(context.SourceLanguage, "auto", StringComparison.OrdinalIgnoreCase) ) {
-            parameters.Add( new KeyValuePair<string, string>( "source_lang", FixLanguage( context.SourceLanguage ).ToUpperInvariant() ) );
+            parameters.Add( new KeyValuePair<string, string>( "source_lang", FixLanguage( context.SourceLanguage, true ).ToUpperInvariant() ) );
          }
-         parameters.Add( new KeyValuePair<string, string>( "target_lang", FixLanguage( context.DestinationLanguage ).ToUpperInvariant() ) );
+         parameters.Add( new KeyValuePair<string, string>( "target_lang", targetLanguage.ToUpperInvariant() ) );
          parameters.Add( new KeyValuePair<string, string>( "split_sentences", "1" ) );
 
          foreach( var untranslatedTextInfo in context.UntranslatedTextInfos )

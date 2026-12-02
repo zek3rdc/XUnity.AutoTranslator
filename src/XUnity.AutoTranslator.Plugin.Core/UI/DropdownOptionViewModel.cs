@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using XUnity.AutoTranslator.Plugin.Core.Endpoints;
@@ -82,15 +82,15 @@ namespace XUnity.AutoTranslator.Plugin.Core.UI
       {
          if( fallback )
          {
-            _selected = GUIUtil.CreateContent( selection.Endpoint.FriendlyName, $"<b>CURRENT FALLBACK TRANSLATOR</b>\n{selection.Endpoint.FriendlyName} is the currently selected fallback translator that will be used to perform translations when the primary translator fails." );
-            _disabled = GUIUtil.CreateContent( selection.Endpoint.FriendlyName, $"<b>CANNOT SELECT FALLBACK TRANSLATOR</b>\n{selection.Endpoint.FriendlyName} cannot be selected because the initialization failed. {selection.Error?.Message}" );
-            _normal = GUIUtil.CreateContent( selection.Endpoint.FriendlyName, $"<b>SELECT FALLBACK TRANSLATOR</b>\n{selection.Endpoint.FriendlyName} will be selected as fallback translator." );
+            _selected = GUIUtil.CreateContent( selection.Endpoint.FriendlyName, $"<b>TRADUCTOR DE RESPALDO ACTUAL</b>\n{selection.Endpoint.FriendlyName} es el traductor de respaldo seleccionado actualmente y se usará cuando falle el traductor principal." );
+            _disabled = GUIUtil.CreateContent( selection.Endpoint.FriendlyName, $"<b>NO SE PUEDE SELECCIONAR RESPALDO</b>\nNo se puede seleccionar {selection.Endpoint.FriendlyName} porque falló su inicialización. {selection.Error?.Message}" );
+            _normal = GUIUtil.CreateContent( selection.Endpoint.FriendlyName, $"<b>SELECCIONAR TRADUCTOR DE RESPALDO</b>\nSe seleccionará {selection.Endpoint.FriendlyName} como traductor de respaldo." );
          }
          else
          {
-            _selected = GUIUtil.CreateContent( selection.Endpoint.FriendlyName, $"<b>CURRENT TRANSLATOR</b>\n{selection.Endpoint.FriendlyName} is the currently selected translator that will be used to perform translations." );
-            _disabled = GUIUtil.CreateContent( selection.Endpoint.FriendlyName, $"<b>CANNOT SELECT TRANSLATOR</b>\n{selection.Endpoint.FriendlyName} cannot be selected because the initialization failed. {selection.Error?.Message}" );
-            _normal = GUIUtil.CreateContent( selection.Endpoint.FriendlyName, $"<b>SELECT TRANSLATOR</b>\n{selection.Endpoint.FriendlyName} will be selected as translator." );
+            _selected = GUIUtil.CreateContent( selection.Endpoint.FriendlyName, $"<b>TRADUCTOR ACTUAL</b>\n{selection.Endpoint.FriendlyName} es el traductor seleccionado actualmente para realizar traducciones." );
+            _disabled = GUIUtil.CreateContent( selection.Endpoint.FriendlyName, $"<b>NO SE PUEDE SELECCIONAR TRADUCTOR</b>\nNo se puede seleccionar {selection.Endpoint.FriendlyName} porque falló su inicialización. {selection.Error?.Message}" );
+            _normal = GUIUtil.CreateContent( selection.Endpoint.FriendlyName, $"<b>SELECCIONAR TRADUCTOR</b>\nSe seleccionará {selection.Endpoint.FriendlyName} como traductor principal." );
          }
       }
 

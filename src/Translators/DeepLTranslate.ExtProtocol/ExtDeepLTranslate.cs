@@ -1,4 +1,4 @@
-﻿using Common.ExtProtocol;
+using Common.ExtProtocol;
 using Common.ExtProtocol.Utilities;
 using SimpleJSON;
 using System;
@@ -127,6 +127,10 @@ namespace DeepLTranslate.ExtProtocol
             case "zh-CN":
                return "zh";
             default:
+               if( string.Equals( lang, "spa", StringComparison.OrdinalIgnoreCase ) || lang.StartsWith( "es-", StringComparison.OrdinalIgnoreCase ) )
+               {
+                  return "es";
+               }
                return lang;
          }
       }

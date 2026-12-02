@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
@@ -11,8 +11,8 @@ namespace XUnity.AutoTranslator.Plugin.Core.UI
    internal class XuaWindow
    {
       private const int WindowId = 5464332;
-      private const float WindowHeight = 596;
-      private const float WindowWidth = 320;
+      private const float WindowHeight = 610;
+      private const float WindowWidth = 360;
 
       private Rect _windowRect = new Rect( 20, 20, WindowWidth, WindowHeight );
 
@@ -36,7 +36,7 @@ namespace XUnity.AutoTranslator.Plugin.Core.UI
       {
          GUI.Box( _windowRect, GUIUtil.none, GUIUtil.GetWindowBackgroundStyle() );
 
-         _windowRect = GUI.Window( WindowId, _windowRect, (GUI.WindowFunction)CreateWindowUI, "---- XUnity.AutoTranslator UI ----" );
+         _windowRect = GUI.Window( WindowId, _windowRect, (GUI.WindowFunction)CreateWindowUI, "---- XUnity.AutoTranslator ----" );
 
          if( GUIUtil.IsAnyMouseButtonOrScrollWheelDownSafe )
          {
@@ -65,9 +65,10 @@ namespace XUnity.AutoTranslator.Plugin.Core.UI
 
             float posx = GUIUtil.ComponentSpacing;
             float posy = GUIUtil.WindowTitleClearance + GUIUtil.ComponentSpacing;
-            const float col2 = WindowWidth - GUIUtil.LabelWidth - ( 3 * GUIUtil.ComponentSpacing );
+            const float dropdownLabelWidth = 80;
+            const float col2 = WindowWidth - dropdownLabelWidth - ( 3 * GUIUtil.ComponentSpacing );
             const float col1x = GUIUtil.ComponentSpacing;
-            const float col2x = GUIUtil.LabelWidth + ( GUIUtil.ComponentSpacing * 2 );
+            const float col2x = dropdownLabelWidth + ( GUIUtil.ComponentSpacing * 2 );
             const float col12 = WindowWidth - ( 2 * GUIUtil.ComponentSpacing );
 
             if( GUI.Button( GUIUtil.R( WindowWidth - 22, 2, 20, 16 ), "X" ) )
@@ -102,7 +103,7 @@ namespace XUnity.AutoTranslator.Plugin.Core.UI
             groupHeight = GUIUtil.LabelHeight + ( GUIUtil.RowHeight * rows ) + ( GUIUtil.ComponentSpacing * ( rows + 1 ) ) - GUIUtil.HalfComponentSpacing;
             GUI.Box( GUIUtil.R( GUIUtil.HalfComponentSpacing, posy, WindowWidth - GUIUtil.ComponentSpacing, groupHeight ), "" );
 
-            GUI.Label( GUIUtil.R( col1x, posy, col12, GUIUtil.LabelHeight ), "---- Command Panel ----", GUIUtil.LabelCenter );
+            GUI.Label( GUIUtil.R( col1x, posy, col12, GUIUtil.LabelHeight ), "---- Panel de comandos ----", GUIUtil.LabelCenter );
             posy += GUIUtil.RowHeight + GUIUtil.ComponentSpacing;
 
             for( int row = 0; row < rows; row++ )
@@ -130,14 +131,14 @@ namespace XUnity.AutoTranslator.Plugin.Core.UI
             groupHeight = GUIUtil.LabelHeight + ( GUIUtil.RowHeight * 2 ) + ( GUIUtil.ComponentSpacing * 2 );
             GUI.Box( GUIUtil.R( GUIUtil.HalfComponentSpacing, posy, WindowWidth - GUIUtil.ComponentSpacing, groupHeight ), "" );
 
-            GUI.Label( GUIUtil.R( col1x, posy, col12, GUIUtil.LabelHeight ), "---- Select a Translator ----", GUIUtil.LabelCenter );
+            GUI.Label( GUIUtil.R( col1x, posy, col12, GUIUtil.LabelHeight ), "---- Seleccionar traductor ----", GUIUtil.LabelCenter );
             posy += GUIUtil.RowHeight + GUIUtil.ComponentSpacing;
 
-            GUI.Label( GUIUtil.R( col1x, posy, GUIUtil.LabelWidth + 10, GUIUtil.LabelHeight ), "Translator: " );
+            GUI.Label( GUIUtil.R( col1x, posy, dropdownLabelWidth, GUIUtil.LabelHeight ), "Traductor: " );
             float endpointDropdownPosy = posy;
             posy += GUIUtil.RowHeight + GUIUtil.HalfComponentSpacing;
 
-            GUI.Label( GUIUtil.R( col1x, posy, GUIUtil.LabelWidth, GUIUtil.LabelHeight ), "Fallback: " );
+            GUI.Label( GUIUtil.R( col1x, posy, dropdownLabelWidth, GUIUtil.LabelHeight ), "Respaldo: " );
             float fallbackDropdownPosy = posy;
             posy += GUIUtil.RowHeight + GUIUtil.ComponentSpacing;
 
@@ -146,7 +147,7 @@ namespace XUnity.AutoTranslator.Plugin.Core.UI
             groupHeight = GUIUtil.LabelHeight + ( GUIUtil.RowHeight * labels.Count ) + ( GUIUtil.ComponentSpacing * ( labels.Count + 1 ) ) - GUIUtil.HalfComponentSpacing;
             GUI.Box( GUIUtil.R( GUIUtil.HalfComponentSpacing, posy, WindowWidth - GUIUtil.ComponentSpacing, groupHeight ), "" );
 
-            GUI.Label( GUIUtil.R( col1x, posy, col12, GUIUtil.LabelHeight ), "---- Status ----", GUIUtil.LabelCenter );
+            GUI.Label( GUIUtil.R( col1x, posy, col12, GUIUtil.LabelHeight ), "---- Estado ----", GUIUtil.LabelCenter );
             posy += GUIUtil.RowHeight + GUIUtil.ComponentSpacing;
 
             foreach( var label in labels )

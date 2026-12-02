@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
@@ -39,7 +39,7 @@ namespace WatsonTranslate
             case "zh-Hant":
                return "zh-TW";
             default:
-               return lang;
+               return LanguageHelper.NormalizeSpanishLanguageCode( lang );
          }
       }
 

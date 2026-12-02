@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -25,7 +25,8 @@ namespace XUnity.AutoTranslator.Plugin.Core.Configuration
       public static readonly int MaxFailuresForSameTextPerEndpoint = 3;
       public static readonly string TranslatorsFolder = "Translators";
       public static readonly int MaxMaxCharactersPerTranslation = 2500;
-      public static readonly string DefaultLanguage = "en";
+      public static readonly string DefaultLanguage = "es-419";
+      public static readonly string NeutralSpanishLanguage = "es-419";
       public static readonly string DefaultFromLanguage = "ja";
       public static readonly string EnglishLanguage = "en";
       public static readonly string Romaji = "romaji";
@@ -115,6 +116,7 @@ namespace XUnity.AutoTranslator.Plugin.Core.Configuration
       public static TextPostProcessing RomajiPostProcessing;
       public static TextPostProcessing TranslationPostProcessing;
       public static TextPostProcessing RegexPostProcessing;
+      public static bool EnableNeutralSpanishPostProcessing;
       public static bool ForceMonoModHooks;
       public static bool CacheRegexPatternResults;
       public static bool CacheRegexLookups;
@@ -262,6 +264,7 @@ namespace XUnity.AutoTranslator.Plugin.Core.Configuration
             RomajiPostProcessing = PluginEnvironment.Current.Preferences.GetOrDefault( "Behaviour", "RomajiPostProcessing", TextPostProcessing.ReplaceMacronWithCircumflex | TextPostProcessing.RemoveApostrophes | TextPostProcessing.ReplaceHtmlEntities );
             TranslationPostProcessing = PluginEnvironment.Current.Preferences.GetOrDefault( "Behaviour", "TranslationPostProcessing", TextPostProcessing.ReplaceMacronWithCircumflex | TextPostProcessing.ReplaceHtmlEntities );
             RegexPostProcessing = PluginEnvironment.Current.Preferences.GetOrDefault( "Behaviour", "RegexPostProcessing", TextPostProcessing.None );
+            EnableNeutralSpanishPostProcessing = PluginEnvironment.Current.Preferences.GetOrDefault( "Behaviour", "EnableNeutralSpanishPostProcessing", LanguageHelper.IsNeutralSpanishTarget( Language ) );
             CacheRegexPatternResults = PluginEnvironment.Current.Preferences.GetOrDefault( "Behaviour", "CacheRegexPatternResults", false );
             PersistRichTextMode = PluginEnvironment.Current.Preferences.GetOrDefault( "Behaviour", "PersistRichTextMode", PersistRichTextMode.Final );
             CacheRegexLookups = PluginEnvironment.Current.Preferences.GetOrDefault( "Behaviour", "CacheRegexLookups", false );

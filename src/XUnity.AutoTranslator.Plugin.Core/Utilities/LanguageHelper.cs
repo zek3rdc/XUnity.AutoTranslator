@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -30,6 +30,15 @@ namespace XUnity.AutoTranslator.Plugin.Core.Utilities
          { "zh", ContainsChineseSymbols },
          { "ko", ContainsKoreanSymbols },
          { "en", ContainsStandardLatinSymbols },
+         { "es", ContainsSpanishSymbols },
+         { "es-419", ContainsSpanishSymbols },
+         { "es-LA", ContainsSpanishSymbols },
+         { "es-MX", ContainsSpanishSymbols },
+         { "es-AR", ContainsSpanishSymbols },
+         { "es-CL", ContainsSpanishSymbols },
+         { "es-CO", ContainsSpanishSymbols },
+         { "es-PE", ContainsSpanishSymbols },
+         { "es-ES", ContainsSpanishSymbols },
          { "auto", text => true },
       };
 
@@ -158,8 +167,21 @@ namespace XUnity.AutoTranslator.Plugin.Core.Utilities
       /// <returns></returns>
       public static bool IsTranslatable( string text )
       {
-         return ContainsLanguageSymbolsForSourceLanguage( text )
-            && !Settings.IgnoreTextStartingWith.Any( x => text.StartsWithStrict( x ) );
+         if( !ContainsLanguageSymbolsForSourceLanguage( text ) )
+         {
+            return false;
+         }
+
+         var ignore = Settings.IgnoreTextStartingWith;
+         for( int i = 0; i < ignore.Length; i++ )
+         {
+            if( text.StartsWithStrict( ignore[ i ] ) )
+            {
+               return false;
+            }
+         }
+
+         return true;
       }
 
       internal static bool ContainsJapaneseSymbols( string text )
@@ -227,6 +249,53 @@ namespace XUnity.AutoTranslator.Plugin.Core.Utilities
          return false;
       }
 
+      /// <summary>
+      /// Checks whether the given language code represents Spanish.
+      /// </summary>
+      public static bool IsSpanishLanguage( string language )
+      {
+         if( string.IsNullOrEmpty( language ) )
+         {
+            return false;
+         }
+
+         return string.Equals( language, "es", StringComparison.OrdinalIgnoreCase )
+            || string.Equals( language, "spa", StringComparison.OrdinalIgnoreCase )
+            || language.StartsWith( "es-", StringComparison.OrdinalIgnoreCase );
+      }
+
+      /// <summary>
+      /// Checks whether the target language should apply neutral Spanish post-processing.
+      /// </summary>
+      public static bool IsNeutralSpanishTarget( string language )
+      {
+         return IsSpanishLanguage( language )
+            && !string.Equals( language, "es-ES", StringComparison.OrdinalIgnoreCase );
+      }
+
+      /// <summary>
+      /// Maps regional Spanish language codes (such as es-419, es-LA, es-MX) to a standard endpoint code.
+      /// </summary>
+      public static string NormalizeSpanishLanguageCode( string language, bool preferLatinAmerica = false )
+      {
+         if( !IsSpanishLanguage( language ) )
+         {
+            return language;
+         }
+
+         if( preferLatinAmerica )
+         {
+            if( string.Equals( language, "es-ES", StringComparison.OrdinalIgnoreCase ) )
+            {
+               return "es-ES";
+            }
+
+            return "es-419";
+         }
+
+         return "es";
+      }
+
       internal static bool ContainsStandardLatinSymbols( string text )
       {
          foreach( var c in text )
@@ -235,6 +304,29 @@ namespace XUnity.AutoTranslator.Plugin.Core.Utilities
                || ( c >= '\u0061' && c <= '\u007a' ) )
             {
                return true;
+            }
+         }
+         return false;
+      }
+
+      internal static bool ContainsSpanishSymbols( string text )
+      {
+         for( int i = 0; i < text.Length; i++ )
+         {
+            char c = text[ i ];
+            if( ( c >= 'A' && c <= 'Z' ) || ( c >= 'a' && c <= 'z' ) )
+            {
+               return true;
+            }
+
+            if( c >= '\u00A1' )
+            {
+               if( c == 'á' || c == 'é' || c == 'í' || c == 'ó' || c == 'ú' || c == 'ü' || c == 'ñ'
+                  || c == 'Á' || c == 'É' || c == 'Í' || c == 'Ó' || c == 'Ú' || c == 'Ü' || c == 'Ñ'
+                  || c == '¿' || c == '¡' )
+               {
+                  return true;
+               }
             }
          }
          return false;

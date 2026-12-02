@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using XUnity.Common.Utilities;
@@ -40,7 +40,7 @@ namespace XUnity.AutoTranslator.Plugin.Core.UI
       {
          GUI.Box( _windowRect, GUIUtil.none, GUIUtil.GetWindowBackgroundStyle() );
 
-         _windowRect = GUI.Window( WindowId, _windowRect, (GUI.WindowFunction)CreateWindowUI, "---- Translation Aggregator Options ----" );
+         _windowRect = GUI.Window( WindowId, _windowRect, (GUI.WindowFunction)CreateWindowUI, "---- Opciones del agregador ----" );
 
          if( GUIUtil.IsAnyMouseButtonOrScrollWheelDownSafe )
          {
@@ -72,7 +72,7 @@ namespace XUnity.AutoTranslator.Plugin.Core.UI
                IsShown = false;
             }
 
-            GUILayout.Label( "Available Translators", ArrayHelper.Null<GUILayoutOption>() );
+            GUILayout.Label( "Traductores disponibles", ArrayHelper.Null<GUILayoutOption>() );
 
             // GROUP
             if( _isScrollViewSupported )
@@ -136,12 +136,12 @@ namespace XUnity.AutoTranslator.Plugin.Core.UI
             }
 
             GUILayout.BeginHorizontal( ArrayHelper.Null<GUILayoutOption>() );
-            GUILayout.Label( "Height", ArrayHelper.Null<GUILayoutOption>() );
+            GUILayout.Label( "Alto", ArrayHelper.Null<GUILayoutOption>() );
             _viewModel.Height = Mathf.Round( GUILayout.HorizontalSlider( _viewModel.Height, 50, 300, ArrayHelper.Null<GUILayoutOption>() ) );
             GUILayout.EndHorizontal();
 
             GUILayout.BeginHorizontal( ArrayHelper.Null<GUILayoutOption>() );
-            GUILayout.Label( "Width", ArrayHelper.Null<GUILayoutOption>() );
+            GUILayout.Label( "Ancho", ArrayHelper.Null<GUILayoutOption>() );
             _viewModel.Width = Mathf.Round( GUILayout.HorizontalSlider( _viewModel.Width, 200, 1000, ArrayHelper.Null<GUILayoutOption>() ) );
             GUILayout.EndHorizontal();
 

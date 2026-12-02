@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -350,52 +350,52 @@ namespace XUnity.AutoTranslator.Plugin.Core
             new List<ToggleViewModel>
             {
                new ToggleViewModel(
-                  " Translated",
-                  "<b>TRANSLATED</b>\nThe plugin currently displays translated texts. Disabling this does not mean the plugin will no longer perform translations, just that they will not be displayed.",
-                  "<b>NOT TRANSLATED</b>\nThe plugin currently displays untranslated texts.",
+                  " Traducido",
+                  "<b>TRADUCIDO</b>\nEl complemento muestra actualmente los textos traducidos. Desactivar esto no detiene las traducciones, solo deja de mostrarlas.",
+                  "<b>SIN TRADUCIR</b>\nEl complemento muestra actualmente los textos originales sin traducir.",
                   ToggleTranslation, () => _isInTranslatedMode ),
                new ToggleViewModel(
-                  " Silent Logging",
-                  "<b>SILENT</b>\nThe plugin will not print out success messages to the log in relation to translations.",
-                  "<b>VERBOSE</b>\nThe plugin will print out success messages to the log in relation to translations.",
+                  " Registro silencioso",
+                  "<b>SILENCIOSO</b>\nEl complemento no imprimirá mensajes de éxito en el registro relacionados con las traducciones.",
+                  "<b>DETALLADO</b>\nEl complemento imprimirá mensajes de éxito en el registro relacionados con las traducciones.",
                   ToggleSilentMode, () => Settings.EnableSilentMode ),
                new ToggleViewModel(
-                  " Translation Aggregator",
-                  "<b>SHOWN</b>\nThe translation aggregator window is shown.",
-                  "<b>HIDDEN</b>\nThe translation aggregator window is not shown.",
+                  " Agregador de traducciones",
+                  "<b>VISIBLE</b>\nLa ventana del agregador de traducciones está visible.",
+                  "<b>OCULTO</b>\nLa ventana del agregador de traducciones no está visible.",
                   ToggleTranslationAggregator, () => TranslationAggregatorWindow != null && TranslationAggregatorWindow.IsShown ),
             },
             new DropdownViewModel<TranslatorDropdownOptionViewModel, TranslationEndpointManager>(
                "----",
-               "<b>SELECT TRANSLATOR</b>\nNo translator is currently selected, which means no new translations will be performed. Please select one from the dropdown.",
+               "<b>SELECCIONAR TRADUCTOR</b>\nNo hay ningún traductor seleccionado, por lo que no se realizarán nuevas traducciones. Selecciona uno de la lista desplegable.",
                "----",
-               "<b>UNSELECT TRANSLATOR</b>\nThis will unselect the current translator, which means no new translations will be performed.",
+               "<b>DESELECCIONAR TRADUCTOR</b>\nDeselecciona el traductor actual, por lo que no se realizarán nuevas traducciones.",
                TranslationManager.AllEndpoints.Select( x => new TranslatorDropdownOptionViewModel( false, () => x == TranslationManager.CurrentEndpoint, x ) ).ToList(),
                OnEndpointSelected
             ),
             new DropdownViewModel<TranslatorDropdownOptionViewModel, TranslationEndpointManager>(
                "----",
-               "<b>SELECT FALLBACK TRANSLATOR</b>\nNo fallback translator is currently selected, which means if the primary translator fails no translation will be provided for the failing text. Please select one from the dropdown.",
+               "<b>SELECCIONAR TRADUCTOR DE RESPALDO</b>\nNo hay ningún traductor de respaldo seleccionado; si el traductor principal falla, no se proporcionará traducción. Selecciona uno de la lista.",
                "----",
-               "<b>UNSELECT FALLBACK TRANSLATOR</b>\nThis will unselect the current fallback translator.",
+               "<b>DESELECCIONAR TRADUCTOR DE RESPALDO</b>\nDeselecciona el traductor de respaldo actual.",
                TranslationManager.AllEndpoints.Select( x => new TranslatorDropdownOptionViewModel( true, () => x == TranslationManager.FallbackEndpoint, x ) ).ToList(),
                OnFallbackEndpointSelected
             ),
             new List<ButtonViewModel>
             {
-               new ButtonViewModel( "Reboot", "<b>REBOOT PLUGIN</b>\nReboots the plugin if it has been shutdown. This only works if the plugin was shut down due to consequtive errors towards the translation endpoint.", RebootPlugin, null ),
-               new ButtonViewModel( "Reload", "<b>RELOAD TRANSLATION</b>\nReloads all translation text files and texture files from disk.", ReloadTranslations, null ),
-               new ButtonViewModel( "Hook", "<b>MANUAL HOOK</b>\nTraverses the unity object tree for looking for anything that can be translated. Performs a translation if something is found.", ManualHook, null )
+               new ButtonViewModel( "Reiniciar", "<b>REINICIAR COMPLEMENTO</b>\nReinicia el complemento si se ha detenido. Solo funciona si se detuvo por errores consecutivos del servicio de traducción.", RebootPlugin, null ),
+               new ButtonViewModel( "Recargar", "<b>RECARGAR TRADUCCIONES</b>\nRecarga desde el disco todos los archivos de texto y de texturas traducidas.", ReloadTranslations, null ),
+               new ButtonViewModel( "Capturar", "<b>CAPTURA MANUAL</b>\nRecorre el árbol de objetos de Unity buscando textos o texturas traducibles y ejecuta la traducción si encuentra alguno.", ManualHook, null )
             },
             new List<LabelViewModel>
             {
-               new LabelViewModel( "Version: ", () => PluginData.Version ),
-               new LabelViewModel( "Plugin status: ", () => Settings.IsShutdown ? "Shutdown" : "Running" ),
-               new LabelViewModel( "Translator status: ", GetCurrentEndpointStatus ),
-               new LabelViewModel( "Running translations: ", () => $"{(TranslationManager.OngoingTranslations)}" ),
-               new LabelViewModel( "Served translations: ", () => $"{Settings.TranslationCount} / {Settings.MaxTranslationsBeforeShutdown}" ),
-               new LabelViewModel( "Queued translations: ", () => $"{(TranslationManager.UnstartedTranslations)} / {Settings.MaxUnstartedJobs}" ),
-               new LabelViewModel( "Error'ed translations: ", () => $"{TranslationManager.CurrentEndpoint?.ConsecutiveErrors ?? 0} / {Settings.MaxErrors}"  ),
+               new LabelViewModel( "Versión: ", () => PluginData.Version ),
+               new LabelViewModel( "Estado del complemento: ", () => Settings.IsShutdown ? "Detenido" : "En ejecución" ),
+               new LabelViewModel( "Estado del traductor: ", GetCurrentEndpointStatus ),
+               new LabelViewModel( "Traducciones en curso: ", () => $"{(TranslationManager.OngoingTranslations)}" ),
+               new LabelViewModel( "Traducciones atendidas: ", () => $"{Settings.TranslationCount} / {Settings.MaxTranslationsBeforeShutdown}" ),
+               new LabelViewModel( "Traducciones en cola: ", () => $"{(TranslationManager.UnstartedTranslations)} / {Settings.MaxUnstartedJobs}" ),
+               new LabelViewModel( "Traducciones con error: ", () => $"{TranslationManager.CurrentEndpoint?.ConsecutiveErrors ?? 0} / {Settings.MaxErrors}"  ),
             } );
       }
 
@@ -417,13 +417,13 @@ namespace XUnity.AutoTranslator.Plugin.Core
          var endpoint = TranslationManager.CurrentEndpoint;
          if( endpoint == null )
          {
-            return "Not selected";
+            return "No seleccionado";
          }
          else if( endpoint.HasFailedDueToConsecutiveErrors )
          {
-            return "Shutdown";
+            return "Detenido";
          }
-         return "Running";
+         return "En ejecución";
       }
 
       private void ValidateConfiguration()
@@ -2964,7 +2964,7 @@ namespace XUnity.AutoTranslator.Plugin.Core
       {
          foreach( var translationResult in job.TranslationResults )
          {
-            translationResult.Item.SetErrorWithMessage( job.ErrorMessage ?? "Unknown error." );
+            translationResult.Item.SetErrorWithMessage( job.ErrorMessage ?? "Error desconocido." );
          }
 
          foreach( var context in job.Contexts )
@@ -2975,7 +2975,7 @@ namespace XUnity.AutoTranslator.Plugin.Core
                // are all jobs within this context completed? If so, we can set the text
                if( context.Jobs.Any( x => x.State == TranslationJobState.Failed ) )
                {
-                  translationResult.SetErrorWithMessage( job.ErrorMessage ?? "Unknown error." );
+                  translationResult.SetErrorWithMessage( job.ErrorMessage ?? "Error desconocido." );
                }
             }
          }

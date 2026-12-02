@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,5 +14,6 @@ namespace XUnity.AutoTranslator.Plugin.Core
       RemoveApostrophes            = 1 << 2,
       ReplaceWideCharacters        = 1 << 3,
       ReplaceHtmlEntities          = 1 << 4,
+      NeutralSpanish               = 1 << 5,
    }
 }

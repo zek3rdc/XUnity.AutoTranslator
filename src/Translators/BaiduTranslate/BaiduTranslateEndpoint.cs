@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Net;
@@ -94,6 +94,7 @@ namespace BaiduTranslate
 
       private string FixLanguage( string lang )
       {
+         lang = LanguageHelper.NormalizeSpanishLanguageCode( lang );
          if( SupportedLanguages.TryGetValue( lang, out var transformed ) )
          {
             return transformed;
@@ -111,8 +112,8 @@ namespace BaiduTranslate
 
          context.DisableCertificateChecksFor( "api.fanyi.baidu.com" );
 
-         if( !SupportedLanguages.ContainsKey( context.SourceLanguage ) ) throw new EndpointInitializationException( $"The source language '{context.SourceLanguage}' is not supported." );
-         if( !SupportedLanguages.ContainsKey( context.DestinationLanguage ) ) throw new EndpointInitializationException( $"The destination language '{context.DestinationLanguage}' is not supported." );
+         if( !SupportedLanguages.ContainsKey( LanguageHelper.NormalizeSpanishLanguageCode( context.SourceLanguage ) ) ) throw new EndpointInitializationException( $"The source language '{context.SourceLanguage}' is not supported." );
+         if( !SupportedLanguages.ContainsKey( LanguageHelper.NormalizeSpanishLanguageCode( context.DestinationLanguage ) ) ) throw new EndpointInitializationException( $"The destination language '{context.DestinationLanguage}' is not supported." );
       }
 
       public override IEnumerator OnBeforeTranslate( IHttpTranslationContext context )

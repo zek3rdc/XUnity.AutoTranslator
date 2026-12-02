@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
@@ -34,7 +34,7 @@ namespace YandexTranslate
             case "zh-Hans":
                return "zh";
             default:
-               return lang;
+               return LanguageHelper.NormalizeSpanishLanguageCode( lang );
          }
       }
 

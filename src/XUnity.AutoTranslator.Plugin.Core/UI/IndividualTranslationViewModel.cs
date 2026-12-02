@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using XUnity.AutoTranslator.Plugin.Core.Utilities;
 using XUnity.Common.Utilities;
@@ -7,8 +7,8 @@ namespace XUnity.AutoTranslator.Plugin.Core.UI
 {
    class IndividualTranslationViewModel
    {
-      private string[] _notTranslated = new[] { "Not translated yet." };
-      private string[] _requestingTranslation = new[] { "Requesting translation..." };
+      private string[] _notTranslated = new[] { "Aún no traducido." };
+      private string[] _requestingTranslation = new[] { "Solicitando traducción..." };
       private List<Translation> _translations;
       private TranslatorViewModel _translator;
       private bool _hasStartedTranslation;

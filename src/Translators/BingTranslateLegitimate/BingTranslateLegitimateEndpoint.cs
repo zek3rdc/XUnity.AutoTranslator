@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -52,7 +52,7 @@ namespace BingTranslateLegitimate
             case "zh-TW":
                return "zh-Hant";
             default:
-               return lang;
+               return LanguageHelper.NormalizeSpanishLanguageCode( lang );
          }
       }
 

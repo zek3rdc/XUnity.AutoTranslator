@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -523,6 +523,11 @@ namespace XUnity.AutoTranslator.Plugin.Core.Endpoints
             else if( Settings.TranslationPostProcessing != TextPostProcessing.None )
             {
                translatedText = RomanizationHelper.PostProcess( translatedText, Settings.TranslationPostProcessing );
+            }
+
+            if( Settings.EnableNeutralSpanishPostProcessing && ( Settings.TranslationPostProcessing & TextPostProcessing.NeutralSpanish ) == 0 )
+            {
+               translatedText = NeutralSpanishHelper.Normalize( translatedText );
             }
 
             foreach( var kvp in Settings.Postprocessors )
