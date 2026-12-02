@@ -1,4 +1,4 @@
-cname: Build and Release (Español Neutro)
+name: Build and Release (Español Neutro)
 
 on:
   push:
